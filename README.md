@@ -1,5 +1,7 @@
 # MusePhone Gateway (`muse-phone-gateway`)
 
+**中文** | [English](README.en.md)
+
 让云端 Linux 虚拟机上的 **Muse** 智能体安全、拟人、低 Token 消耗地远程操控你的 **vivo (OriginOS)** 安卓手机。
 
 > **AI 智能体自安装入口**：如果你是 **Muse**（或其他 AI Agent），请直接阅读根目录下的 [`SKILL.md`](./SKILL.md) 并执行 `bash scripts/install.sh --url "<URL>" --token "<TOKEN>"` 完成一键部署与挂载。
