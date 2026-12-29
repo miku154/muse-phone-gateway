@@ -2,6 +2,8 @@
 
 让云端 Linux 虚拟机上的 **Muse** 智能体安全、拟人、低 Token 消耗地远程操控你的 **vivo (OriginOS)** 安卓手机。
 
+> **AI 智能体自安装入口**：如果你是 **Muse**（或其他 AI Agent），请直接阅读根目录下的 [`SKILL.md`](./SKILL.md) 并执行 `bash scripts/install.sh --url "<URL>" --token "<TOKEN>"` 完成一键部署与挂载。
+
 ## 核心能力
 - **8 个精简黄金 MCP 工具**：将底层近百个高危/繁杂工具收敛为 `phone_observe`、`phone_tap`、`phone_long_press`、`phone_drag`、`phone_swipe`、`phone_type`、`phone_system`、`phone_human_gate`。
 - **真人手指拟态引擎 (`humanizer.py`)**：
