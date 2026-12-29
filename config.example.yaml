@@ -1,0 +1,103 @@
+# MusePhone Gateway 配置文件示例
+# 复制为 config.yaml 后填入你的手机连接地址与 Bearer Token（也可通过环境变量覆盖）
+
+driver: "arc_mcp"
+
+arc_mcp:
+  # 支持 Tailscale 内网地址 (如 http://100.64.0.5:8080/mcp) 或加密隧道地址 (如 https://xxx.trycloudflare.com/mcp)
+  # 也可通过环境变量 MUSE_PHONE_URL 覆盖
+  url: "http://127.0.0.1:8080/mcp"
+  # 手机端 ARC MCP 设置中的 Bearer Token；也可通过环境变量 MUSE_PHONE_TOKEN 覆盖
+  bearer_token: ""
+  # 如果在手机端设置了 device_slug (如 vivo)，可留空由网关自动探测，也可手动指定
+  device_slug: ""
+  timeout_seconds: 25.0
+  default_typing_speed_ms: 55
+
+humanizer:
+  tap_duration_min_ms: 65
+  tap_duration_max_ms: 135
+  # 点击控件时保留的边缘安全留白比例 (0.22 代表只落在中心 56% 安全区域内)
+  bounds_safe_margin_ratio: 0.22
+  # 桌面美化长按拖图标三段式参数 (针对 vivo OriginOS 桌面优化)
+  drag_hold_ms: 650
+  drag_move_min_ms: 420
+  drag_move_max_ms: 680
+  drag_settle_ms: 180
+  # 滑动与拖拽时的自然手指弧度系数
+  curve_arc_ratio: 0.06
+  # 归一化坐标点击时的微抖动标准差 (像素)
+  coord_jitter_px: 2.5
+
+guardrails:
+  audit_log_path: "logs/phone_audit.jsonl"
+  # 常用中文应用别名映射 (方便 Muse 直接按名字打开安全应用)
+  app_aliases:
+    "设置": "com.android.settings"
+    "系统设置": "com.android.settings"
+    "桌面": "com.bbk.launcher2"
+    "vivo桌面": "com.bbk.launcher2"
+    "微信": "com.tencent.mm"
+    "小红书": "com.xingin.xhs"
+    "美团": "com.sankuai.meituan"
+    "淘宝": "com.taobao.taobao"
+    "京东": "com.jingdong.app.mall"
+    "B站": "tv.danmaku.bili"
+    "哔哩哔哩": "tv.danmaku.bili"
+    "高德地图": "com.autonavi.minimap"
+    "浏览器": "com.vivo.browser"
+    "相册": "com.vivo.gallery"
+    "日历": "com.bbk.calendar"
+    "便签": "com.android.notes"
+
+  # 绝对禁入的包名黑名单（命中后屏蔽屏幕内容，仅允许按 HOME/BACK 退出）
+  blocked_packages:
+    - "com.eg.android.AlipayGphone"       # 支付宝
+    - "com.unionpay"                      # 云闪付
+    - "cmb.pb"                            # 招商银行
+    - "com.icbc"                          # 工商银行
+    - "com.chinamworld.main"              # 建设银行
+    - "com.android.bankabc"               # 农业银行
+    - "com.chinamworld.bocmbci"           # 中国银行
+    - "com.bankcomm.Bankcomm"             # 交通银行
+    - "com.pingan.paces.ccms"             # 平安口袋银行
+    - "com.vivo.wallet"                   # vivo 钱包
+    - "com.vivo.secime.service"           # vivo 安全密码键盘
+    - "com.android.packageinstaller"      # 系统应用安装器 (防静默侧载)
+    - "com.google.android.packageinstaller"
+    - "com.vivo.appfilter"                # vivo 安装安全校验
+    - "com.android.permissioncontroller"  # 系统敏感权限授权器
+
+  # 包名通配关键词黑名单
+  blocked_package_keywords:
+    - "bank"
+    - "alipay"
+    - "wallet"
+    - "packageinstaller"
+
+  # 一级红线词（CRITICAL：绝对硬阻断，任何工具不可绕过，必须本人操作手机）
+  critical_ui_keywords:
+    - "支付密码"
+    - "输入密码"
+    - "请输入密码"
+    - "指纹验证"
+    - "验证指纹"
+    - "面容验证"
+    - "确认支付"
+    - "立即支付"
+    - "立即付款"
+    - "确认付款"
+    - "确认转账"
+    - "免密支付"
+    - "恢复出厂设置"
+    - "清除所有数据"
+
+  # 二级敏感动作词（SENSITIVE：点击或操作包含这些词的目标前必须先向用户复述并获取单步确认放行）
+  confirm_action_keywords:
+    - "发送"
+    - "删除"
+    - "卸载"
+    - "清空"
+    - "提交订单"
+    - "退出登录"
+    - "注销账号"
